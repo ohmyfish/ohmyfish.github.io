@@ -1,3 +1,6 @@
+Gemfile.lock
+_site
+.jekyll-cache
 .DS_Store
 .pl6
 .sh

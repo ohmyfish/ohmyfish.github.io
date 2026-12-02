@@ -5,30 +5,23 @@ layout: page
 
 <div id='tag_cloud'>
 {% for cat in site.categories %}
-<a href="#{{ cat[0] }}" title="{{ cat[0] }}" rel="{{ cat[1].size }}">{{ cat[0] }} ({{ cat[1].size }})</a>
+<a href="#{{ cat[0] | escape }}" data-tag="{{ cat[0] | escape }}" title="{{ cat[0] | escape }}" rel="{{ cat[1].size }}">{{ cat[0] }} ({{ cat[1].size }})</a>
 {% endfor %}
 </div>
 
-<ul class="listing">
+<div id="tag_listings">
 {% for cat in site.categories %}
-  <li class="listing-seperator" id="{{ cat[0] }}">{{ cat[0] }}</li>
+<ul class="listing tag-group" data-tag="{{ cat[0] | escape }}">
+  <li class="listing-seperator">{{ cat[0] }}</li>
 {% for post in cat[1] %}
   <li class="listing-item">
   <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
-  <a href="{{ site.url }}{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
+  <a href="{{ site.url }}{{ post.url }}" title="{{ post.title | escape }}">{{ post.title }}</a>
   </li>
 {% endfor %}
-{% endfor %}
 </ul>
+{% endfor %}
+</div>
 
-<script src="/media/js/jquery.tagcloud.js" type="text/javascript" charset="utf-8"></script> 
-<script language="javascript">
-$.fn.tagcloud.defaults = {
-    size: {start: 1, end: 1, unit: 'em'},
-      color: {start: '#f8e0e6', end: '#ff3333'}
-};
-
-$(function () {
-    $('#tag_cloud a').tagcloud();
-});
-</script>
+<script src="/media/js/jquery.tagcloud.js" type="text/javascript" charset="utf-8"></script>
+<script src="/media/js/tag-filter.js" type="text/javascript" charset="utf-8"></script>
