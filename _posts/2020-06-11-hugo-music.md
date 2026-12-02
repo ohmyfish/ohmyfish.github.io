@@ -6,5 +6,3 @@ tags: [music]
 ---
 
 看剧不如听歌。
-
-{{< music auto="https://music.163.com/#/playlist?id=3155709">}}
