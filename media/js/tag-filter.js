@@ -29,14 +29,14 @@ $(function () {
             if ($matched.length > 0) {
                 $tagGroups.hide();
                 $matched.show();
-                $tagLinks.removeClass('active').filter(function () {
+                $tagLinks.removeClass('active').addClass('inactive').filter(function () {
                     return $(this).attr('data-tag') === tag;
-                }).addClass('active');
+                }).removeClass('inactive').addClass('active');
                 return;
             }
         }
         $tagGroups.show();
-        $tagLinks.removeClass('active');
+        $tagLinks.removeClass('active inactive');
     }
 
     function setHash(tag) {
