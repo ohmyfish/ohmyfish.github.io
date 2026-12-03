@@ -5,7 +5,7 @@ layout: page
 
 <div id='tag_cloud'>
 {% for cat in site.categories %}
-<a href="#{{ cat[0] | escape }}" data-tag="{{ cat[0] | escape }}" title="{{ cat[0] | escape }}" rel="{{ cat[1].size }}">{{ cat[0] }} ({{ cat[1].size }})</a>
+<a href="#{{ cat[0] | escape }}" data-tag="{{ cat[0] | escape }}" rel="{{ cat[1].size }}">{{ cat[0] }} ({{ cat[1].size }})</a>
 {% endfor %}
 </div>
 
@@ -21,7 +21,7 @@ layout: page
   {% endif %}
   <li class="listing-item">
   <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
-  <a href="{{ site.url }}{{ post.url }}" title="{{ post.title | escape }}">{{ post.title }}</a>
+  <a href="{{ site.url }}{{ post.url }}">{{ post.title }}</a>
   </li>
 {% endfor %}
 </ul>

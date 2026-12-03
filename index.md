@@ -23,7 +23,7 @@ title: Home
 
 
 <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
-<a href="{{ site.url }}{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
+<a href="{{ site.url }}{{ post.url }}">{{ post.title }}</a>
 
 
   </li>
