@@ -12,8 +12,13 @@ layout: page
 <div id="tag_listings">
 {% for cat in site.categories %}
 <ul class="listing tag-group" data-tag="{{ cat[0] | escape }}">
-  <li class="listing-seperator">{{ cat[0] }}</li>
+{% assign year = "" %}
 {% for post in cat[1] %}
+  {% capture y %}{{ post.date | date:"%Y" }}{% endcapture %}
+  {% if year != y %}
+  {% assign year = y %}
+  <li class="listing-seperator">{{ y }}</li>
+  {% endif %}
   <li class="listing-item">
   <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
   <a href="{{ site.url }}{{ post.url }}" title="{{ post.title | escape }}">{{ post.title }}</a>
